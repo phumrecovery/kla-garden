@@ -45,7 +45,7 @@ R.parts=async(p,G)=>{const K=2.3,ox=20,oy=26,main=G.E('g',{transform:'translate(
  else await G.fin('ภาพนี้ประกอบด้วย '+Object.keys(seen).join(' '),['ภาพนี้ประกอบด้วย'].concat(Object.keys(seen)),cols);};
 /* ---------- วงกลมสองวง: ซ้ายเหมือนกันตรงไหน ขวาเหมือนกันตรงไหน ตรงกลางต้องเป็นทั้งสองอย่าง ---------- */
 R.venn=async(p,G)=>{const g=G.E('g',{transform:'translate(115 10) scale(1)'});const el1=G.E('ellipse',{cx:120,cy:150,rx:105,ry:78,fill:'#fff7ed',stroke:INK,'stroke-width':3},g),el2=G.E('ellipse',{cx:250,cy:150,rx:105,ry:78,fill:'#eff6ff',stroke:INK,'stroke-width':3,opacity:.75},g);
- const sh=(arr,dy)=>arr.map(([d,c])=>G.E('path',{d,fill:c,stroke:INK,'stroke-width':2,transform:'translate(0 '+dy+')'},g));const L=sh(p.L,60),Rr=sh(p.Rr,60);const q=G.tx(185,156,'?',{fs:50,w:800,fill:'#e11d48',p:g});
+ const sh=(arr,dy)=>arr.map(([d,c])=>G.E('path',{d,fill:c,stroke:INK,'stroke-width':2,transform:'translate(0 '+dy+')'},g));const L=sh(p.L,60),Rr=sh(p.Rr,60);const q=p.mode==='left'?G.tx(125,117,'?',{fs:50,w:800,fill:'#e11d48',p:g}):G.tx(185,156,'?',{fs:50,w:800,fill:'#e11d48',p:g});
  if(!await G.step('ตรงกลางเป็นของทั้งวงซ้ายและวงขวา',['ช่องตรงกลาง อยู่ในวงซ้ายด้วย และอยู่ในวงขวาด้วย'],600))return;
  L.forEach(e=>G.glow(e,'#f97316'));G.glow(el1,'#f97316');if(!await G.step('วงซ้าย: ทุกรูปเป็น'+p.la,['ดูวงซ้าย ทุกรูปเป็น',p.la],900))return;L.forEach(e=>e.style.filter='');el1.style.filter='';
  Rr.forEach(e=>G.glow(e,'#3b82f6'));G.glow(el2,'#3b82f6');if(!await G.step('วงขวา: ทุกรูปเป็น'+p.ra,['ดูวงขวา ทุกรูปเป็น',p.ra],900))return;Rr.forEach(e=>e.style.filter='');el2.style.filter='';
